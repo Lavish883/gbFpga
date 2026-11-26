@@ -12,19 +12,19 @@ module opcode_decoder(
     output reg [2:0] m_cycle_required_by_instruction
 );
 
-always @(*) begin
-    case (opcode)
-        8'h00: begin // NOP
-            m_cycle_required_by_instruction = 3'b001;
-            idu_op = 2'b00; // Increment PC, for fetch
-            idu_target_select = 1'b0;
-            reg_PC_write_enable = 1'b1;
-        end
-        default: begin
-            idu_target_select = 1'b0; // Default to PC
-        end
-    endcase
-end
+    always @(*) begin
+        casez (opcode)
+            8'b00000000: begin // NOP
+                m_cycle_required_by_instruction = 3'b001;
+                idu_op = 2'b00; // Increment PC, for fetch
+                idu_target_select = 1'b0;
+                reg_PC_write_enable = 1'b1;
+            end
+            default: begin
+                idu_target_select = 1'b0; // Default to PC
+            end
+        endcase
+    end
 
 
 

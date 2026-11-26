@@ -16,6 +16,9 @@ $(BIN): $(wildcard *.v) sim_main.cpp constants.h
 run: $(BIN)
 	./$(BIN)
 
+helpers_rom_converter:
+	gcc -o helpers/rom_converter helpers/rom_converter.c
+
 clean:
 	rm -rf obj_dir
 

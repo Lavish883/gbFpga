@@ -9,9 +9,11 @@
 localparam DISABLED = 0;
 
 module cpu(
-  input clk,
-  input reset,
-  output wire [7:0] reg8_out_1
+    input clk,
+    input reset,
+    input [7:0] memory_val,
+    output wire [15:0] memory_addr,
+    output wire [7:0] reg8_out_1
 );
     // CPU state
     reg [1:0] t_count;
