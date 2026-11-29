@@ -6,7 +6,8 @@
 module gb_fpga_top(
   input clk, 
   output [31:0] rgba,
-  output [7:0] LY
+  output [7:0] LY,
+  output wire [7:0] memory_val
 );
   // combine signals for RGB output
   wire [7:0] r = {8{1'b1}};
@@ -19,7 +20,7 @@ module gb_fpga_top(
   // For MMU
   wire [15:0] memory_addr_cpu;
   wire [15:0] memory_addr_ppu;
-  wire [7:0] memory_val;
+  // wire [7:0] memory_val;
 
   // For now, later make it so that the CPU and PPU can't access the same memory more strictly 
   wire [15:0] memory_addr = (memory_addr_cpu != 16'h0000) ? memory_addr_cpu : memory_addr_ppu;

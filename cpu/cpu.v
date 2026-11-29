@@ -23,12 +23,15 @@ module cpu(
     reg default_placeholder_cost;
 
     // Wires for Registers (input)
-    reg reg8_write_enable_1 = 1'b1;
-    wire reg8_write_enable_2 = 1'b0;
-    reg [3:0] reg8_select_1 = REG_B;
-    wire [3:0] reg8_select_2 = REG_C;
-    reg [7:0] reg8_write_data_1;
-    wire [7:0] reg8_write_data_2;
+    wire reg8_write_enable_1;
+    wire reg8_write_enable_2;
+    wire [3:0] reg8_select_1;
+    wire [3:0] reg8_select_2;
+    
+    // ALU will only write to register with m_cycle otherwise its prolly memory access
+    wire [7:0] reg8_write_data_1 = m_cycle_high ? memory_val : alu_result;
+    wire [7:0] reg8_write_data_2 = m_cycle_high ? memory_val : alu_result;
+
     wire reg_PC_write_enable;
     wire reg_SP_write_enable;
     wire [15:0] reg_PC_write_data;
@@ -62,11 +65,12 @@ module cpu(
     );
 
     wire [3:0] alu_op;
+    wire [7:0] alu_result;
     alu alu_inst (
         .a(reg8_out_1),
         .b(reg8_out_2),
         .op(alu_op),
-        .result(reg8_write_data_1)
+        .result(alu_result)
     );
 
     // IDU
@@ -102,11 +106,17 @@ module cpu(
     opcode_decoder opcode_decoder_inst (
         .opcode(reg_IR_out),
         .on_m_cycle(m_cycle_count),
+        .reg_PC_out(reg_PC_out),
         .alu_op(alu_op),
         .idu_op(idu_op),
         .idu_target_select(idu_target_select),
         .reg_PC_write_enable(reg_PC_write_enable),
-        .m_cycle_required_by_instruction(m_cycle_required_by_instruction)
+        .m_cycle_required_by_instruction(m_cycle_required_by_instruction),
+        .reg8_write_enable_1(reg8_write_enable_1),
+        .reg8_write_enable_2(reg8_write_enable_2),
+        .reg8_select_1(reg8_select_1),
+        .reg8_select_2(reg8_select_2),
+        .memory_addr(memory_addr)
     );
 
 endmodule

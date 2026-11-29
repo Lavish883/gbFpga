@@ -6,6 +6,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <iostream>
 
 #include "Vgb_fpga_top.h"
 #include "constants.h"
@@ -43,6 +44,9 @@ int main(int argc, char* argv[]) {
         top.clk = 1;
         top.eval();
 
+        // Had it for testing purposes, shows bin being read
+        // std::cout << (int)top.memory_val << std::endl;
+        
         int ly = top.LY;
         bool frame_done = false;
         if (ly != prev_ly) {
