@@ -14,6 +14,7 @@ module mmu(
     end
 
     always @(posedge clk) begin
+        // Read from ROM, no ROM banking for now
         if (addr <= 16'h7FFF ) begin
             val <= rom[addr[14:0]];
         end

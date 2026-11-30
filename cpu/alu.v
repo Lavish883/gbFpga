@@ -1,6 +1,6 @@
 `ifndef ALU_V
 `define ALU_V
-
+`include "constants.v"
 module alu(
     input wire [7:0] a,
     input wire [7:0] b,
@@ -9,16 +9,18 @@ module alu(
 );
     always @(*) begin
         case (op)
-            4'b0000: result = a + b; // ADD
-            4'b0001: result = a - b; // SUB
-            4'b0010: result = a & b; // AND
-            4'b0011: result = a | b; // OR
-            4'b0100: result = a ^ b; // XOR
-            4'b0101: result = ~a;    // NOT
-            4'b0110: result = a << 1; // SHL
-            4'b0111: result = a >> 1; // SHR
-            4'b1000: result = a + 1; // INC
-            4'b1001: result = a - 1; // DEC
+            ALU_OP_ADD: result = a + b;
+            ALU_OP_SUB: result = a - b;
+            ALU_OP_AND: result = a & b;
+            ALU_OP_OR: result = a | b;
+            ALU_OP_XOR: result = a ^ b;
+            ALU_OP_NOT: result = ~a;    
+            ALU_OP_SHL: result = a << 1; 
+            ALU_OP_SHR: result = a >> 1; 
+            ALU_OP_INC: result = a + 1; 
+            ALU_OP_DEC: result = a - 1; 
+            ALU_OP_MVB: result = b;
+            ALU_OP_MVA: result = a; // NOP
             default: result = a; // No operation, just move a to result
         endcase
     end

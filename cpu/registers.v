@@ -22,12 +22,17 @@ module registers(
     input wire reg_SP_write_enable,
     output wire [15:0] reg_PC_out,
     output wire [15:0] reg_SP_out,
+    output wire [15:0] reg_HL_out,
+    output wire [15:0] reg_DE_out,
+    output wire [15:0] reg_BC_out,
+    output wire [15:0] reg_AF_out,
     input wire [15:0] reg_PC_write_data,
     input wire [15:0] reg_SP_write_data    
 );
-    // https://gbdev.io/pandocs/CPU_Instruction_Set.html (6 - [HL] but not real so F)
-    // 0 - B , 1 - C, 2 - D, 3 - E, 4 - H, 5 - L, 6 - F, 7 - A, 8 - IR
-    reg [7:0] regs [0:8];
+    // https://gbdev.io/pandocs/CPU_Instruction_Set.html
+    // 0 - B , 1 - C, 2 - D, 3 - E, 4 - H, 5 - L, 6 - [HL], 7 - A, 8 - IR, 9 - F, 10 - Z
+    // Z is a scratch register to make some instructions easier to implement
+    reg [7:0] regs [0:10];
     reg [15:0] reg_PC;
     reg [15:0] reg_SP;
 
@@ -42,6 +47,7 @@ module registers(
         regs[REG_F] <= 8'h0;
         regs[REG_A] <= 8'h0;
         regs[REG_IR] <= 8'h0;
+        regs[REG_Z] <= 8'h0;
         reg_PC <= 16'h0;
         reg_SP <= 16'h0;
       end else begin
@@ -65,6 +71,10 @@ module registers(
     assign reg_IR_out = regs[REG_IR];
     assign reg_PC_out = reg_PC;
     assign reg_SP_out = reg_SP;
+    assign reg_HL_out = {regs[REG_H], regs[REG_L]};
+    assign reg_DE_out = {regs[REG_D], regs[REG_E]};
+    assign reg_BC_out = {regs[REG_B], regs[REG_C]};
+    assign reg_AF_out = {regs[REG_A], regs[REG_F]};
 
 endmodule
 `endif
